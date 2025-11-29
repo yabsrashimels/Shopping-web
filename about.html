@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+
+<div class="container-page">
+    <h2 class="h2-header">ETHIO STYLE</h2>
+    <div class="page-a" id="navLinks">
+        <a href="home.html">Home</a>
+        <a href="men.html">Men's Clothes</a>
+        <a href="women.html">Women's Clothes</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html"><button class="cat-btn">Login</button></a>
+    </div>
+    <span class="hamburger" onclick="toggleMenu()">☰</span>
+</div>
+<hr>
+
+
+    <div class="section-container about-container">
+        Welcome to <strong>TheEthiopianStore</strong>
+    </div>
+
+    <h3 class="H3-page">FEATURED STYLES</h3>
+    <div class="container">
+        <img src="imagecontiner/photo4.jpg" class="image1">
+        <div class="about-text">
+            <h1>Welcome to <strong>TheEthiopianStore</strong></h1>
+            <p>
+                Welcome to <strong>TheEthiopianStore</strong>, your go-to destination for exquisite handmade traditional 
+                Ethiopian and Eritrean clothing. Our store was born from a deep love for the rich cultural heritage of Ethiopia, 
+                and we are dedicated to bringing the beauty of our traditions to the world.
+            </p>
+
+            <h2><strong>Our Mission</strong></h2>
+            <p>
+                At TheEthiopianStore, our mission is to celebrate the artistry and craftsmanship of Ethiopian textiles. 
+                We believe that clothing is more than just fabric; it is a reflection of <strong>identity, culture, and history</strong>. 
+                Our goal is to share these stories through unique pieces that resonate with the spirit of our communities.
+            </p>
+
+            <h2><strong>Our Values</strong></h2>
+            <ul>
+                <li><strong>Heritage:</strong> We honor the rich traditions of our communities by promoting authentic 
+                    craftsmanship and preserving age-old techniques.</li>
+                <li><strong>Sustainability:</strong> We are committed to ethical practices, 
+                    supporting local artisans and ensuring that our products are made with care for the environment.</li>
+                <li><strong>Connection:</strong> We believe in building a bridge between cultures, fostering understanding and appreciation for the beauty of Ethiopian and Eritrean heritage.</li>
+            </ul>
+
+            <h2><strong>Contact Us</strong></h2>
+            <p>
+                If you need to get in touch, please don’t hesitate to contact us through our 
+                <a href="contact.html"><strong>Contact Page</strong></a>. 
+                The relevant team will respond to your enquiry as soon as possible.
+            </p>
+            <div style="border:2px solid; padding: 10px; color: azure; background-color: rgb(83, 82, 82); border-radius: 10px;"> <h4>name:Yeabsra Shimels</h4>
+            <h4>department:Software engineering</h4>
+            <h4>ID: 188803/16</h4>
+            <h4>Section: 2</h4></div>
+           
+        </div>
+    </div>
+
+    <script>
+       
+function toggleMenu() {
+    const nav = document.getElementById("navLinks");
+    nav.style.display = (nav.style.display === "flex") ? "none" : "flex";
+}
+
+
+    </script>
+</body>
+</html>

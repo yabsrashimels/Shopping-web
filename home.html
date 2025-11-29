@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Cultural Clothes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <div class="navbar">
+        <div class="logo">ETHIO YABU STYLE</div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="home.html">Home</a>
+            <a href="#all Clothes">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-icons">
+            <button>🔍</button>
+           <a href="cart.html"><button>
+    🛒 <span id="cartCount">0</span>
+</button></a> 
+           <a href="login.html"><button class="cat-btn" style="background-color: #c69730;">login</button></a> 
+            <span class="hamburger" onclick="toggleMenu()">☰</span>
+        </div>
+    </div>
+
+    <div class="category-buttons">
+        <a href="men.html"><button class="cat-btn">Men's Clothes</button></a>
+        <a href="women.html"> <button class="cat-btn">Women's Clothes</button></a>
+       
+        <a href="#all Clothes"><button class="cat-btn">All Clothes</button></a>
+    </div>
+
+<div class="hero image1" id="heroSlider">
+    <img src="imagecontiner/dress-girl.jpg" class="slide active" >
+    <img src="imagecontiner/photo2.jpg" class="slide ">
+    <img src="imagecontiner/yabu1.png" class="slide">
+
+    <div class="hero-text">
+        <h1>New Arrivals: Ethiopian Cultural Wear</h1>
+        <a href="#all Clothes"><button>Shop Now</button></a>
+        
+    </div>
+</div>
+
+    <div class="section-title">Featured Cultural Styles</div>
+
+    <div class="products" id="all Clothes">
+        <div class="product">
+            <img src="imagecontiner/women1.jpg" alt="">
+            <h3>Habesha Kemis</h3>
+            <p>Traditional cotton dress with handwoven designs.</p>
+            <h4>2000birr</h4>
+            <button class="add-btn" 
+            onclick="addToCart(this, 'Habesha Kemis', 1200, 'imagecontiner/men4.jpg')">addToCart</button>
+        </div>
+        <div class="product">
+            <img src="imagecontiner/dressgirl1.jpg" alt="">
+            <h3>Kimis</h3>
+            <p>Light, beautiful shawl worn for all events.</p>
+             <h4>3000birr</h4>
+           <button class="add-btn" 
+            onclick="addToCart(this, 'Habesha Kemis', 1200, 'imagecontiner/dressgirl1.jpg')">addToCart</button>
+        </div>
+        <div class="product">
+            <img src="imagecontiner/men4.jpg" alt="">
+            <h3>(Traditional Cloth)</h3>
+            <p> thick cotton fabric ideal for hot weather.</p>
+             <h4>2500birr</h4>
+             <button class="add-btn" 
+            onclick="addToCart(this, 'Habesha Kemis', 2500, 'imagecontiner/men4.jpg')">addToCart</button>
+        </div>
+        <div class="product">
+            <img src="imagecontiner/women6.jpg" alt="">
+            <h3>Habesha Kimis</h3>
+             <p>Traditional cotton dress with handwoven designs.</p>
+             <h4>4000birr</h4>
+  <button class="add-btn" 
+            onclick="addToCart(this, 'Habesha Kemis', 4000, 'imagecontiner/women6.jpg')">addToCart</button>
+        </div>
+    </div>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartCount = cart.length;
+const cartCountSpan = document.getElementById("cartCount");
+if (cartCountSpan) cartCountSpan.innerText = cartCount;
+
+       /* - ADD TO CART FUNCTION */
+function addToCart(button, name, price, image) {
+    // Add item to cart
+    cart.push({ name: name, price: price, image: image });
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Update navbar count
+    cartCount++;
+    if (cartCountSpan) cartCountSpan.innerText = cartCount;
+
+    // Temporarily change button
+    button.style.background = "#c69730";
+    button.style.color = "white";
+    button.textContent = "Added 👍";
+    button.disabled = true;
+
+    // Return button to original after 2 seconds
+    setTimeout(() => {
+        button.style.background = "";
+        button.style.color = "";
+        button.textContent = "Add to Cart";
+        button.disabled = false;
+    }, 2000); // 2 seconds delay
+}
+
+/* ---- TOGGLE MENU -- */
+function toggleMenu() {
+    const nav = document.getElementById("navLinks");
+    nav.style.display = (nav.style.display === "flex") ? "none" : "flex";
+}
+
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function changeSlide() {
+    slides[currentSlide].classList.remove("active");
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add("active");
+}
+
+setInterval(changeSlide, 4000);
+cart.push({ name: name, price: price, image: image });
+
+</script>
+
+</body>
+</html>

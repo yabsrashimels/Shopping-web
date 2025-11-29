@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cart page</title>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+/* HEADER  */
+.container-page {
+    width: 100%;
+    padding: 10px 30px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.h2-header {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.page-a {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.page-a a {
+    text-decoration: none;
+    font-size: 16px;
+    color: black;
+}
+
+.page-a button {
+    padding: 8px 14px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* MAIN LAYOUT: CART ITEMS + CHECKOUT BOX  */
+#cart-container,
+.add-css-cart {
+    display: inline-block;
+    vertical-align: top;
+}
+
+/* Cart items container */
+#cart-container {
+    width: 65%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+/* Each product in cart */
+.product {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+}
+
+.product img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product h3 {
+    margin: 10px 0 5px;
+}
+
+.product p {
+    font-size: 16px;
+    color: #444;
+}
+
+/* Remove button */
+.remove-btn {
+    padding: 8px 12px;
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    border-radius: 6px;
+}
+
+.remove-btn:hover {
+    background: darkred;
+}
+
+/*  CHECKOUT BOX (Right Side)  */
+.add-css-cart {
+    width: 25%;
+    padding: 20px;
+    margin-top: 30px;
+    margin-left: 15px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    height: fit-content;
+    position: sticky;
+    top: 120px;
+}
+
+.add-css-cart h3 {
+    margin-bottom: 10px;
+}
+
+.add-css-cart p {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* Checkout button */
+.btn-cart {
+    width: 100%;
+    padding: 12px;
+    background: black;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn-cart:hover {
+    background: #333;
+}
+
+/* ===== RESPONSIVE DESIGN ===== made from Al */
+@media (max-width: 900px) {
+    #cart-container {
+        width: 100%;
+    }
+
+    .add-css-cart {
+        width: 90%;
+        margin: 20px auto;
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-a {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .h2-header {
+        text-align: center;
+    }
+}
+
+/*  HEADER  */
+.container-page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    font-family: Arial, sans-serif;
+}
+
+.h2-header {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222;
+}
+
+.page-a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.page-a a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.page-a a:hover {
+    color: #c69730;
+}
+
+.page-a button {
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    background-color: #c69730;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.page-a button:hover {
+    background-color: black;
+}
+
+.hamburger {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Responsive for mobile made from Al */
+@media (max-width: 900px) {
+    .page-a {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        padding: 20px 0;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .page-a a {
+        padding: 10px 30px;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
+
+
+</style>
+</head>
+<body>
+    
+    <!-- ---------------- NAVBAR ---------------- -->
+<div class="container-page">
+    <h2 class="h2-header">ETHIO YABU STYLE</h2>
+    <div class="page-a" id="navLinks">
+        <a href="home.html">Home</a>
+        <a href="men.html">Men's Clothes</a>
+        <a href="women.html">Women's Clothes</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html"><button class="cat-btn">Login</button></a>
+
+    </div>
+    <span class="hamburger" onclick="toggleMenu()">☰</span>
+</div>
+<hr>
+
+    <div id="cart-container" class="image-container"></div>
+
+    <div class="cart-container2">
+<div class="box add-css-cart">
+        <h3 id="item-count">Cart Items: 0</h3>
+        <p><b>Subtotal:</b> <span id="subtotal">0 birr</span></p>
+        <p><b>Shipping:</b> 300 birr</p>
+        <p><b>Total:</b> <span id="total">0 birr</span></p>
+
+        <button class="btn-cart">PROCEED TO CHECKOUT</button>
+    </div>
+    </div>
+    
+   <script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartContainer = document.getElementById("cart-container");
+const cartCountTop = document.getElementById("cart-count"); // navbar count
+const itemCount = document.getElementById("item-count");
+const subtotalBox = document.getElementById("subtotal");
+const totalBox = document.getElementById("total");
+
+function loadCart() {
+    cartContainer.innerHTML = "";
+    let subtotal = 0;
+
+    cart.forEach((item, index) => {
+        // price is a number now
+        subtotal += Number(item.price);
+
+        cartContainer.innerHTML += `
+            <div class="product">
+                <img src="${item.image}" class="image-total">
+                <h3>${item.name}</h3>
+                <p>${item.price} birr</p>
+                <button onclick="removeItem(${index})" class="remove-btn">Remove</button>
+            </div>
+        `;
+    });
+
+    itemCount.innerText = "Cart Items: " + cart.length;
+    subtotalBox.innerText = subtotal + " birr";
+    totalBox.innerText = (subtotal + 300) + " birr";
+    if (cartCountTop) cartCountTop.innerText = cart.length;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+loadCart();
+
+
+function toggleMenu() {
+    const nav = document.getElementById("navLinks");
+    nav.style.display = (nav.style.display === "flex") ? "none" : "flex";
+}
+</script>
+
+
+
+</body>
+</html>
+        
